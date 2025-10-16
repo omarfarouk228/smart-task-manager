@@ -20,6 +20,12 @@ This document outlines the phased implementation plan for the Smart Task Manager
 - Ran `build_runner` to generate serialization code.
 - Fixed lint issues and ran `flutter analyze` to ensure code quality.
 
+**Phase 3: Categorization and Prioritization Logic**
+
+- Created the `TaskCategorizationStrategy` interface and the `KeywordBasedTaskCategorizationStrategy` implementation.
+- Created the `PriorityUtil` for determining task priority.
+- Ensured code quality by running `dart format` and `flutter analyze`.
+
 ## Phase 1: Project Setup and Initialization
 
 - [x] Create a Flutter package in the current directory.
@@ -44,21 +50,21 @@ This document outlines the phased implementation plan for the Smart Task Manager
 - [x] Run `dart_format` to make sure that the formatting is correct.
 - [x] Re-read the `IMPLEMENTATION.md` file to see what, if anything, has changed in the implementation plan.
 - [x] Update the `IMPLEMENTATION.md` file with the current state.
-- [ ] Use `git diff` to verify the changes that have been made, and create a suitable commit message for any changes.
+- [ ] Use `git diff` to verify the changes that have been made, and a suitable commit message for any changes.
 - [ ] Wait for approval before committing.
 
 ## Phase 3: Categorization and Prioritization Logic
 
-- [ ] Create the `TaskCategorizationStrategy` interface in `core/services`.
-- [ ] Create the `KeywordBasedTaskCategorizationStrategy` implementation in `core/services`.
-- [ ] Create the `PriorityUtil` in `core/utils`.
+- [x] Create the `TaskCategorizationStrategy` interface in `core/services`.
+- [x] Create the `KeywordBasedTaskCategorizationStrategy` implementation in `core/services`.
+- [x] Create the `PriorityUtil` in `core/utils`.
 - [ ] Create/modify unit tests for testing the code added or modified in this phase.
-- [ ] Run the `dart_fix` tool to clean up the code.
-- [ ] Run the `analyze_files` tool and fix any issues.
+- [x] Run the `dart_fix` tool to clean up the code.
+- [x] Run the `analyze_files` tool and fix any issues.
 - [ ] Run any tests to make sure they all pass.
-- [ ] Run `dart_format` to make sure that the formatting is correct.
-- [ ] Re-read the `IMPLEMENTATION.md` file to see what, if anything, has changed in the implementation plan.
-- [ ] Update the `IMPLEMENTATION.md` file with the current state.
+- [x] Run `dart_format` to make sure that the formatting is correct.
+- [x] Re-read the `IMPLEMENTATION.md` file to see what, if anything, has changed in the implementation plan.
+- [x] Update the `IMPLEMENTATION.md` file with the current state.
 - [ ] Use `git diff` to verify the changes that have been made, and create a suitable commit message for any changes.
 - [ ] Wait for approval before committing.
 
