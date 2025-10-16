@@ -18,19 +18,23 @@ void main() async {
   await Hive.initFlutter();
   Hive.registerAdapter(TaskAdapter());
   Hive.registerAdapter(PriorityAdapter());
-  await Hive.openBox<Task>('tasks');
+  final taskBox = await Hive.openBox<Task>('tasks');
 
-  runApp(const MyApp());
+  runApp(MyApp(taskBox: taskBox));
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  final Box<Task> taskBox;
+
+  const MyApp({super.key, required this.taskBox});
 
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        Provider<LocalDataSource>(create: (_) => LocalDataSourceImpl()),
+        Provider<LocalDataSource>(
+          create: (_) => LocalDataSourceImpl(taskBox: taskBox),
+        ),
         ProxyProvider<LocalDataSource, TaskRepository>(
           update: (_, localDataSource, __) =>
               TaskRepositoryImpl(localDataSource: localDataSource),
