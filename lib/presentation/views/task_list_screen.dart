@@ -18,6 +18,12 @@ class _TaskListScreenState extends State<TaskListScreen> {
   void initState() {
     super.initState();
     Provider.of<TaskListViewModel>(context, listen: false).fetchTasks();
+    _searchController.addListener(() {
+      Provider.of<TaskListViewModel>(
+        context,
+        listen: false,
+      ).searchTasks(_searchController.text);
+    });
   }
 
   @override

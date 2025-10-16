@@ -27,6 +27,12 @@ This document outlines the phased implementation plan for adding local storage a
 - Added a search icon to the `AppBar`.
 - Implemented the logic to toggle between the title and a `TextField` for search input.
 
+**Phase 4: Search Logic**
+
+- Added search logic to the `TaskListViewModel`.
+- Connected the search `TextField` to the `TaskListViewModel`.
+- Fixed analyzer issues in the `TaskListViewModel`.
+
 ## Phase 1: Setup and Hive Integration
 
 - [x] Run all tests to ensure the project is in a good state before starting modifications.
@@ -71,22 +77,22 @@ This document outlines the phased implementation plan for adding local storage a
 - [x] Run the `analyze_files` tool one more time and fix any issues.
 - [x] Run any tests to make sure they all pass.
 - [x] Run `dart_format` to make sure that the formatting is correct.
-- [ ] Re-read the `MODIFICATION_IMPLEMENTATION.md` file to see what, if anything, has changed in the implementation plan, and if it has changed, take care of anything the changes imply.
-- [ ] Update the `MODIFICATION_IMPLEMENTATION.md` file with the current state, including any learnings, surprises, or deviations in the Journal section. Check off any checkboxes of items that have been completed.
-- [ ] Use `git diff` to verify the changes that have been made, and create a suitable commit message for any changes, following any guidelines you have about commit messages. Be sure to properly escape dollar signs and backticks, and present the change message to the user for approval.
-- [ ] Wait for approval. Don't commit the changes or move on to the next phase of implementation until the user approves the commit.
-- [ ] After committing the change, if an app is running, use the `hot_reload` tool to reload it.
+- [x] Re-read the `MODIFICATION_IMPLEMENTATION.md` file to see what, if anything, has changed in the implementation plan, and if it has changed, take care of anything the changes imply.
+- [x] Update the `MODIFICATION_IMPLEMENTATION.md` file with the current state, including any learnings, surprises, or deviations in the Journal section. Check off any checkboxes of items that have been completed.
+- [x] Use `git diff` to verify the changes that have been made, and create a suitable commit message for any changes, following any guidelines you have about commit messages. Be sure to properly escape dollar signs and backticks, and present the change message to the user for approval.
+- [x] Wait for approval. Don't commit the changes or move on to the next phase of implementation until the user approves the commit.
+- [x] After committing the change, if an app is running, use the `hot_reload` tool to reload it.
 
 ## Phase 4: Search Logic
 
-- [ ] Add a `searchQuery` property and a `searchTasks` method to the `TaskListViewModel`.
-- [ ] Implement the filtering logic in the `searchTasks` method to filter tasks by title and category.
-- [ ] Connect the search `TextField` to the `searchTasks` method to trigger the search on each keystroke.
-- [ ] Create/modify unit tests for testing the code added or modified in this phase, if relevant.
-- [ ] Run the `dart_fix` tool to clean up the code.
-- [ ] Run the `analyze_files` tool one more time and fix any issues.
-- [ ] Run any tests to make sure they all pass.
-- [ ] Run `dart_format` to make sure that the formatting is correct.
+- [x] Add a `searchQuery` property and a `searchTasks` method to the `TaskListViewModel`.
+- [x] Implement the filtering logic in the `searchTasks` method to filter tasks by title and category.
+- [x] Connect the search `TextField` to the `searchTasks` method to trigger the search on each keystroke.
+- [x] Create/modify unit tests for testing the code added or modified in this phase, if relevant.
+- [x] Run the `dart_fix` tool to clean up the code.
+- [x] Run the `analyze_files` tool one more time and fix any issues.
+- [x] Run any tests to make sure they all pass.
+- [x] Run `dart_format` to make sure that the formatting is correct.
 - [ ] Re-read the `MODIFICATION_IMPLEMENTATION.md` file to see what, if anything, has changed in the implementation plan, and if it has changed, take care of anything the changes imply.
 - [ ] Update the `MODIFICATION_IMPLEMENTATION.md` file with the current state, including any learnings, surprises, or deviations in the Journal section. Check off any checkboxes of items that have been completed.
 - [ ] Use `git diff` to verify the changes that have been made, and create a suitable commit message for any changes, following any guidelines you have about commit messages. Be sure to properly escape dollar signs and backticks, and present the change message to the user for approval.
