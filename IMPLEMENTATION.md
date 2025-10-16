@@ -26,6 +26,14 @@ This document outlines the phased implementation plan for the Smart Task Manager
 - Created the `PriorityUtil` for determining task priority.
 - Ensured code quality by running `dart format` and `flutter analyze`.
 
+**Phase 4: Presentation Layer (ViewModel and UI)**
+
+- Created the use cases for adding, getting, updating, and deleting tasks.
+- Created the `TaskListViewModel` to manage the state of the task list.
+- Created the `TaskListScreen` to display the list of tasks.
+- Used `provider` for dependency injection and state management.
+- Fixed analyzer issues and ensured code quality.
+
 ## Phase 1: Project Setup and Initialization
 
 - [x] Create a Flutter package in the current directory.
@@ -70,15 +78,15 @@ This document outlines the phased implementation plan for the Smart Task Manager
 
 ## Phase 4: Presentation Layer (ViewModel and UI)
 
-- [ ] Create the `TaskListViewModel` in `presentation/viewmodels`.
-- [ ] Create the `TaskListScreen` in `presentation/views`.
+- [x] Create the `TaskListViewModel` in `presentation/viewmodels`.
+- [x] Create the `TaskListScreen` in `presentation/views`.
 - [ ] Create/modify unit tests for testing the code added or modified in this phase.
-- [ ] Run the `dart_fix` tool to clean up the code.
-- [ ] Run the `analyze_files` tool and fix any issues.
+- [x] Run the `dart_fix` tool to clean up the code.
+- [x] Run the `analyze_files` tool and fix any issues.
 - [ ] Run any tests to make sure they all pass.
-- [ ] Run `dart_format` to make sure that the formatting is correct.
-- [ ] Re-read the `IMPLEMENTATION.md` file to see what, if anything, has changed in the implementation plan.
-- [ ] Update the `IMPLEMENTATION.md` file with the current state.
+- [x] Run `dart_format` to make sure that the formatting is correct.
+- [x] Re-read the `IMPLEMENTATION.md` file to see what, if anything, has changed in the implementation plan.
+- [x] Update the `IMPLEMENTATION.md` file with the current state.
 - [ ] Use `git diff` to verify the changes that have been made, and create a suitable commit message for any changes.
 - [ ] Wait for approval before committing.
 
