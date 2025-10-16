@@ -16,7 +16,7 @@ The application is built using a layered architecture inspired by Clean Architec
 
 - **Presentation Layer:** Contains the UI and ViewModels. It uses the `provider` package for state management and dependency injection.
 - **Domain Layer:** Contains the business logic, including use cases and entities.
-- **Data Layer:** Contains the repositories and data sources. Currently, it uses an in-memory data source, but it can be easily extended to use a local database or a remote API.
+- **Data Layer:** Contains the repositories and data sources. It uses `hive` for local storage.
 
 ### Categorization
 
@@ -25,6 +25,10 @@ The categorization is implemented using the Strategy Pattern. The `KeywordBasedT
 ### Prioritization
 
 The prioritization is handled by the `PriorityUtil` class, which calculates the priority based on the due date.
+
+### Search
+
+The search functionality is implemented in the `TaskListViewModel` and allows users to filter tasks by title and category.
 
 ## File Layout
 
@@ -44,9 +48,6 @@ lib/
 ├── data/
 │   ├── datasources/
 │   │   └── local_datasource.dart
-│   ├── models/
-│   │   ├── task_model.dart
-│   │   └── task_model.g.dart
 │   └── repositories/
 │       └── task_repository_impl.dart
 ├── domain/
@@ -58,6 +59,7 @@ lib/
 │   ├── viewmodels/
 │   │   └── task_list_viewmodel.dart
 │   └── views/
+│       ├── task_edit_screen.dart
 │       └── task_list_screen.dart
 └── main.dart
 ```

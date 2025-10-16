@@ -1,35 +1,29 @@
-import 'package:smart_task_manager/data/models/task_model.dart';
+import 'package:hive/hive.dart';
+import 'package:smart_task_manager/domain/entities/task.dart';
 
 abstract class LocalDataSource {
-  Future<List<TaskModel>> getTasks();
-  Future<void> addTask(TaskModel task);
-  Future<void> updateTask(TaskModel task);
+  Future<List<Task>> getTasks();
+  Future<void> saveTask(Task task);
   Future<void> deleteTask(String id);
 }
 
 class LocalDataSourceImpl implements LocalDataSource {
-  final List<TaskModel> _tasks = [];
+  final Box<Task> taskBox;
+
+  LocalDataSourceImpl({required this.taskBox});
 
   @override
-  Future<List<TaskModel>> getTasks() async {
-    return _tasks;
+  Future<List<Task>> getTasks() async {
+    return taskBox.values.toList();
   }
 
   @override
-  Future<void> addTask(TaskModel task) async {
-    _tasks.add(task);
-  }
-
-  @override
-  Future<void> updateTask(TaskModel task) async {
-    final index = _tasks.indexWhere((t) => t.id == task.id);
-    if (index != -1) {
-      _tasks[index] = task;
-    }
+  Future<void> saveTask(Task task) async {
+    await taskBox.put(task.id, task);
   }
 
   @override
   Future<void> deleteTask(String id) async {
-    _tasks.removeWhere((t) => t.id == id);
+    await taskBox.delete(id);
   }
 }

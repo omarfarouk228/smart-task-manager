@@ -1,9 +1,11 @@
-import 'package:flutter/foundation.dart';
+import 'dart:developer' as developer;
+
+import 'package:flutter/material.dart';
+import 'package:smart_task_manager/core/services/task_categorization_strategy.dart';
 import 'package:smart_task_manager/core/usecases/add_task.dart';
 import 'package:smart_task_manager/core/usecases/delete_task.dart';
 import 'package:smart_task_manager/core/usecases/get_tasks.dart';
 import 'package:smart_task_manager/core/usecases/update_task.dart';
-import 'package:smart_task_manager/core/services/task_categorization_strategy.dart';
 import 'package:smart_task_manager/core/utils/priority_util.dart';
 import 'package:smart_task_manager/domain/entities/task.dart';
 
@@ -14,6 +16,12 @@ class TaskListViewModel extends ChangeNotifier {
   final DeleteTask deleteTask;
   final TaskCategorizationStrategy categorizationStrategy;
 
+  List<Task> _tasks = [];
+  List<Task> get tasks => _filteredTasks;
+
+  List<Task> _filteredTasks = [];
+  String _searchQuery = '';
+
   TaskListViewModel({
     required this.getTasks,
     required this.addTask,
@@ -22,12 +30,32 @@ class TaskListViewModel extends ChangeNotifier {
     required this.categorizationStrategy,
   });
 
-  List<Task> _tasks = [];
-  List<Task> get tasks => _tasks;
-
   Future<void> fetchTasks() async {
     _tasks = await getTasks();
+    _filterTasks();
     notifyListeners();
+  }
+
+  Future<void> searchTasks(String query) async {
+    _searchQuery = query;
+    _filterTasks();
+    notifyListeners();
+  }
+
+  void _filterTasks() {
+    if (_searchQuery.isEmpty) {
+      _filteredTasks = _tasks;
+    } else {
+      _filteredTasks = _tasks
+          .where(
+            (task) =>
+                task.title.toLowerCase().contains(_searchQuery.toLowerCase()) ||
+                task.category.toLowerCase().contains(
+                  _searchQuery.toLowerCase(),
+                ),
+          )
+          .toList();
+    }
   }
 
   Future<void> addNewTask(
@@ -36,6 +64,7 @@ class TaskListViewModel extends ChangeNotifier {
     DateTime dueDate,
   ) async {
     final category = await categorizationStrategy.categorize(description);
+    developer.log('Category: $category');
     final priority = PriorityUtil.getPriority(dueDate);
     final newTask = Task(
       id: DateTime.now().toString(),
