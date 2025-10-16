@@ -1,3 +1,5 @@
+import 'dart:developer' as developer;
+
 import 'package:flutter/material.dart';
 import 'package:smart_task_manager/core/services/task_categorization_strategy.dart';
 import 'package:smart_task_manager/core/usecases/add_task.dart';
@@ -62,6 +64,7 @@ class TaskListViewModel extends ChangeNotifier {
     DateTime dueDate,
   ) async {
     final category = await categorizationStrategy.categorize(description);
+    developer.log('Category: $category');
     final priority = PriorityUtil.getPriority(dueDate);
     final newTask = Task(
       id: DateTime.now().toString(),

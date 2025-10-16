@@ -44,15 +44,11 @@ class TaskEditScreenState extends State<TaskEditScreen> {
       final viewModel = Provider.of<TaskListViewModel>(context, listen: false);
       if (widget.task == null) {
         // Add new task
-        final newTask = Task(
-          id: DateTime.now().millisecondsSinceEpoch.toString(),
-          title: _titleController.text,
-          description: _descriptionController.text,
-          dueDate: _dueDate ?? DateTime.now(),
-          category: 'Uncategorized', // Will be categorized by the view model
-          priority: _priority!,
+        viewModel.addNewTask(
+          _titleController.text,
+          _descriptionController.text,
+          _dueDate ?? DateTime.now(),
         );
-        viewModel.addTask(newTask);
       } else {
         // Update existing task
         final updatedTask = widget.task!.copyWith(
@@ -61,7 +57,7 @@ class TaskEditScreenState extends State<TaskEditScreen> {
           dueDate: _dueDate,
           priority: _priority,
         );
-        viewModel.updateTask(updatedTask);
+        viewModel.updateExistingTask(updatedTask);
       }
       Navigator.of(context).pop();
     }

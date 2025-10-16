@@ -81,6 +81,7 @@ class MyApp extends StatelessWidget {
         title: 'Smart Task Manager',
         theme: ThemeData(primarySwatch: Colors.blue),
         home: const TaskListScreen(),
+        debugShowCheckedModeBanner: false,
       ),
     );
   }

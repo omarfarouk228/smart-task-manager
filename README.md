@@ -4,6 +4,13 @@ A smart task manager that categorizes tasks automatically and suggests prioritie
 
 ## Features
 
+- **Automatic Categorization:** Tasks are automatically categorized based on keywords in the description.
+- **Priority Suggestions:** Task priorities are suggested based on the due date.
+- **Local Storage:** Tasks are stored locally on the device using Hive, ensuring data persistence.
+- **Search:** Tasks can be filtered by title and category.
+
+## Features
+
 - **Automatic Categorization:** Tasks are automatically assigned to categories (e.g., "Work", "Personal") based on keywords found in the task description.
 - **Automatic Prioritization:** Tasks are assigned a priority level (High, Medium, Low) based on their due date.
 - **Extensible:** The categorization logic is built using the Strategy Pattern, allowing for easy extension with an AI-based categorization model in the future.
