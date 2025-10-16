@@ -48,9 +48,7 @@ class _TaskListScreenState extends State<TaskListScreen> {
       floatingActionButton: FloatingActionButton(
         onPressed: () {
           Navigator.of(context).push(
-            MaterialPageRoute(
-              builder: (context) => const TaskEditScreen(),
-            ),
+            MaterialPageRoute(builder: (context) => const TaskEditScreen()),
           );
         },
         child: const Icon(Icons.add),

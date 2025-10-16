@@ -1,6 +1,4 @@
-
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:smart_task_manager/domain/entities/task.dart';
 import 'package:smart_task_manager/presentation/viewmodels/task_list_viewmodel.dart';
@@ -11,10 +9,10 @@ class TaskEditScreen extends StatefulWidget {
   const TaskEditScreen({super.key, this.task});
 
   @override
-  _TaskEditScreenState createState() => _TaskEditScreenState();
+  TaskEditScreenState createState() => TaskEditScreenState();
 }
 
-class _TaskEditScreenState extends State<TaskEditScreen> {
+class TaskEditScreenState extends State<TaskEditScreen> {
   final _formKey = GlobalKey<FormState>();
   late TextEditingController _titleController;
   late TextEditingController _descriptionController;
@@ -26,7 +24,9 @@ class _TaskEditScreenState extends State<TaskEditScreen> {
   void initState() {
     super.initState();
     _titleController = TextEditingController(text: widget.task?.title ?? '');
-    _descriptionController = TextEditingController(text: widget.task?.description ?? '');
+    _descriptionController = TextEditingController(
+      text: widget.task?.description ?? '',
+    );
     _dueDate = widget.task?.dueDate;
     _priority = widget.task?.priority ?? Priority.low;
   }
@@ -73,23 +73,14 @@ class _TaskEditScreenState extends State<TaskEditScreen> {
       appBar: AppBar(
         title: Text(widget.task == null ? 'Add Task' : 'Edit Task'),
         actions: [
-          IconButton(
-            icon: const Icon(Icons.save),
-            onPressed: _saveTask,
-          ),
+          IconButton(icon: const Icon(Icons.save), onPressed: _saveTask),
         ],
       ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: KeyboardListener(
           focusNode: _focusNode,
-          onKeyEvent: (KeyEvent event) {
-            if (event is KeyDownEvent) {
-              print('Key Down: ${event.logicalKey.debugName}');
-            } else if (event is KeyUpEvent) {
-              print('Key Up: ${event.logicalKey.debugName}');
-            }
-          },
+          onKeyEvent: (KeyEvent event) {},
           child: Form(
             key: _formKey,
             child: Column(

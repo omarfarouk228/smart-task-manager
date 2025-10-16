@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 import 'package:provider/provider.dart';
 import 'package:smart_task_manager/core/services/keyword_based_task_categorization_strategy.dart';
 import 'package:smart_task_manager/core/services/task_categorization_strategy.dart';
@@ -8,11 +9,17 @@ import 'package:smart_task_manager/core/usecases/get_tasks.dart';
 import 'package:smart_task_manager/core/usecases/update_task.dart';
 import 'package:smart_task_manager/data/datasources/local_datasource.dart';
 import 'package:smart_task_manager/data/repositories/task_repository_impl.dart';
+import 'package:smart_task_manager/domain/entities/task.dart';
 import 'package:smart_task_manager/domain/repositories/task_repository.dart';
 import 'package:smart_task_manager/presentation/viewmodels/task_list_viewmodel.dart';
 import 'package:smart_task_manager/presentation/views/task_list_screen.dart';
 
-void main() {
+void main() async {
+  await Hive.initFlutter();
+  Hive.registerAdapter(TaskAdapter());
+  Hive.registerAdapter(PriorityAdapter());
+  await Hive.openBox<Task>('tasks');
+
   runApp(const MyApp());
 }
 
@@ -67,7 +74,6 @@ class MyApp extends StatelessWidget {
         ),
       ],
       child: MaterialApp(
-        debugShowCheckedModeBanner: false,
         title: 'Smart Task Manager',
         theme: ThemeData(primarySwatch: Colors.blue),
         home: const TaskListScreen(),
