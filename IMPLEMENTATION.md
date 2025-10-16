@@ -34,6 +34,11 @@ This document outlines the phased implementation plan for the Smart Task Manager
 - Used `provider` for dependency injection and state management.
 - Fixed analyzer issues and ensured code quality.
 
+**Phase 5: Finalization**
+
+- Created a comprehensive `README.md` file with details about the features, architecture, and how to run the app.
+- Created a `GEMINI.md` file to describe the app, its purpose, implementation details, and file layout.
+
 ## Phase 1: Project Setup and Initialization
 
 - [x] Create a Flutter package in the current directory.
@@ -92,6 +97,6 @@ This document outlines the phased implementation plan for the Smart Task Manager
 
 ## Phase 5: Finalization
 
-- [ ] Create a comprehensive `README.md` file for the package.
-- [ ] Create a `GEMINI.md` file in the project directory that describes the app, its purpose, and implementation details.
+- [x] Create a comprehensive `README.md` file for the package.
+- [x] Create a `GEMINI.md` file in the project directory that describes the app, its purpose, and implementation details.
 - [ ] Ask the user to inspect the app and the code and say if they are satisfied with it, or if any modifications are needed.

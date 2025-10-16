@@ -49,22 +49,27 @@ class MyApp extends StatelessWidget {
             addTask: Provider.of<AddTask>(context, listen: false),
             updateTask: Provider.of<UpdateTask>(context, listen: false),
             deleteTask: Provider.of<DeleteTask>(context, listen: false),
-            categorizationStrategy: Provider.of<TaskCategorizationStrategy>(context, listen: false),
+            categorizationStrategy: Provider.of<TaskCategorizationStrategy>(
+              context,
+              listen: false,
+            ),
           ),
           update: (context, getTasks, previous) => TaskListViewModel(
             getTasks: getTasks,
             addTask: Provider.of<AddTask>(context, listen: false),
             updateTask: Provider.of<UpdateTask>(context, listen: false),
             deleteTask: Provider.of<DeleteTask>(context, listen: false),
-            categorizationStrategy: Provider.of<TaskCategorizationStrategy>(context, listen: false),
+            categorizationStrategy: Provider.of<TaskCategorizationStrategy>(
+              context,
+              listen: false,
+            ),
           ),
         ),
       ],
       child: MaterialApp(
+        debugShowCheckedModeBanner: false,
         title: 'Smart Task Manager',
-        theme: ThemeData(
-          primarySwatch: Colors.blue,
-        ),
+        theme: ThemeData(primarySwatch: Colors.blue),
         home: const TaskListScreen(),
       ),
     );

@@ -16,6 +16,26 @@ class Task {
     required this.category,
     this.isCompleted = false,
   });
+
+  Task copyWith({
+    String? id,
+    String? title,
+    String? description,
+    DateTime? dueDate,
+    Priority? priority,
+    String? category,
+    bool? isCompleted,
+  }) {
+    return Task(
+      id: id ?? this.id,
+      title: title ?? this.title,
+      description: description ?? this.description,
+      dueDate: dueDate ?? this.dueDate,
+      priority: priority ?? this.priority,
+      category: category ?? this.category,
+      isCompleted: isCompleted ?? this.isCompleted,
+    );
+  }
 }
 
 enum Priority { high, medium, low }

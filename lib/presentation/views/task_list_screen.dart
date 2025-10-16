@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:smart_task_manager/presentation/viewmodels/task_list_viewmodel.dart';
 
+import 'package:smart_task_manager/presentation/views/task_edit_screen.dart';
+
 class TaskListScreen extends StatefulWidget {
   const TaskListScreen({super.key});
 
@@ -31,6 +33,13 @@ class _TaskListScreenState extends State<TaskListScreen> {
                 title: Text(task.title),
                 subtitle: Text(task.description),
                 trailing: Text(task.category),
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (context) => TaskEditScreen(task: task),
+                    ),
+                  );
+                },
               );
             },
           );
@@ -38,7 +47,11 @@ class _TaskListScreenState extends State<TaskListScreen> {
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () {
-          // TODO: Implement add task dialog
+          Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (context) => const TaskEditScreen(),
+            ),
+          );
         },
         child: const Icon(Icons.add),
       ),
