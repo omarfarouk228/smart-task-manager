@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:smart_task_manager/presentation/viewmodels/task_list_viewmodel.dart';
-
 import 'package:smart_task_manager/presentation/views/task_edit_screen.dart';
 
 class TaskListScreen extends StatefulWidget {
@@ -12,17 +11,19 @@ class TaskListScreen extends StatefulWidget {
 }
 
 class _TaskListScreenState extends State<TaskListScreen> {
+  bool _isSearching = false;
+  final TextEditingController _searchController = TextEditingController();
+
   @override
   void initState() {
     super.initState();
-    // Fetch tasks when the screen is initialized
     Provider.of<TaskListViewModel>(context, listen: false).fetchTasks();
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Smart Task Manager')),
+      appBar: _buildAppBar(),
       body: Consumer<TaskListViewModel>(
         builder: (context, viewModel, child) {
           return ListView.builder(
@@ -53,6 +54,51 @@ class _TaskListScreenState extends State<TaskListScreen> {
         },
         child: const Icon(Icons.add),
       ),
+    );
+  }
+
+  AppBar _buildAppBar() {
+    if (_isSearching) {
+      return AppBar(
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          onPressed: () {
+            setState(() {
+              _isSearching = false;
+              _searchController.clear();
+            });
+          },
+        ),
+        title: TextField(
+          controller: _searchController,
+          autofocus: true,
+          decoration: const InputDecoration(
+            hintText: 'Search tasks...',
+            border: InputBorder.none,
+          ),
+        ),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.clear),
+            onPressed: () {
+              _searchController.clear();
+            },
+          ),
+        ],
+      );
+    }
+    return AppBar(
+      title: const Text('Smart Task Manager'),
+      actions: [
+        IconButton(
+          icon: const Icon(Icons.search),
+          onPressed: () {
+            setState(() {
+              _isSearching = true;
+            });
+          },
+        ),
+      ],
     );
   }
 }
